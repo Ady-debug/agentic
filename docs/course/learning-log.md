@@ -23,7 +23,7 @@ Reusable files to extract in Module 18. Status: _experimental_, _settled_ (used 
 | ---- | -------------------------------- | ------ | ------ |
 |      |                                  |        |        |
 
-### Module 1: Foundations (27/11/27)
+### Module 1: Foundations (27/11/26)
 
 Executable specifications are specifications that are tied to tests, allowing a machine to verify whether the system meets the specification. If a specification has to be read to be verified there is a risk this will drift over time, especially when involving agents.
 
@@ -101,4 +101,6 @@ describe('calculateMonthlyPayment', () => {
   });
 ```
 
-These for part of the **_PREPARE_** step of the cycle.
+These form part of the **_PREPARE_** step of the cycle.
+
+### Module 2: First Executable Spec (01/12/26)
