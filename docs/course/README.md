@@ -32,7 +32,7 @@ Every module advances one or more of these. The tracks stay separate so you can 
 | # | Module | Tracks | Outcome |
 | --- | --- | --- | --- |
 | 1 | [Foundations and repo setup](./01-foundations.md) | all | Repo, Next.js toy, baseline docs, learning log |
-| 2 | First executable specification | A, C | One Gherkin scenario, `bddgen`, suite red for the right reason |
+| 2 | [First executable specification](./02-first-executable-spec.md) | A, C | One Gherkin scenario, `bddgen`, suite red for the right reason |
 | 3 | Agent-ready issue and minimal `AGENTS.md` | A, B | Issue template + a short rules file |
 | 4 | First agent run (VS Code agent mode) | B | Scenario goes green via agent; you review how it behaved |
 | 5 | CI as the referee | C | Required GitHub Actions check on PRs |
