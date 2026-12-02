@@ -2,7 +2,7 @@
 
 One entry per module. Keep it honest: what worked, what failed, what you'd tell a colleague.
 
-## Template
+## Example Template (use own notes if more relevant)
 
 ### Module N: title (date)
 
@@ -27,11 +27,11 @@ Reusable files to extract in Module 18. Status: _experimental_, _settled_ (used 
 
 Executable specifications are specifications that are tied to tests, allowing a machine to verify whether the system meets the specification. If a specification has to be read to be verified there is a risk this will drift over time, especially when involving agents.
 
-If system changes violate the specification you know immediately - if the specification change, the tests change with it.
+If system changes violate the specification you know immediately - if the specification changes, the tests change with it.
 
 It's agnostic to the way the system is built, hand written code or AI driven, all that matters is the tests and spec agree with the system passing.
 
-Executable tests build a continuous verification mechanism. In the AI era this matters more than ever, AI generates code extremely fast and can changes hundreds of lines in a single prompt. Without executable specs it isn't possible to verify that new changes don't violate previous design decisions.
+Executable tests build a continuous verification mechanism. In the AI era this matters more than ever, AI generates code extremely fast and can change hundreds of lines in a single prompt. Without executable specs it isn't possible to verify that new changes don't violate previous design decisions.
 
 Consider using **given/when/then** from domain behaviour (maps to BDD frameworks) and **describe/it/should** for components (maps to test frameworks).
 
@@ -104,3 +104,43 @@ describe('calculateMonthlyPayment', () => {
 These form part of the **_PREPARE_** step of the cycle.
 
 ### Module 2: First Executable Spec (01/12/26)
+
+Tooling setup steps would be useful for team rollout.
+
+Running `npm run test:acceptance` provides some relevant context for what steps are being looked for.
+
+Building out the steps file using a LLM to help craft these side by side reduces time to first time use and hopefully reduces speed to competency balanced with documentation review.
+
+Expectation upon running `npm run test:acceptance` post step creation is that the test will time out looking for the balance step label - this is what the agent will use to drive development in line with acceptance tests.
+
+#### Future Scenarios to test (Business Rukes)
+
+- The term is never less than 1 month (e.g. repaying £50 at £100/month shows 1 month) - Business Rule
+- Money amounts must have two decimal places - Unit Test
+- Repayment terms must be rounded up to the next whole month (e.g. £1000 at £300 per month = 4 months) - Business Rule
+- A monthly repayment of zero, negative or non-numeric is rejected with a message, unit test
+
+#### Questions to answer
+
+**Who would write and approve scenarios in your team today? Product owner, BA, engineer? What would they need to be comfortable doing it?**
+
+An engineer would be responsible for turning the scenarios into steps however these could in theory be written by anyone on the team and all should participate and agree to shape them. To aid in users being comfortable a developer would initially be responsible for this and expected to learn the knowledge required to do so - including the importance of human control and where this fits into the overall agentic process.
+
+**Which of your steps would be reused by the next scenario? Which wouldn't?**
+
+The first four could be used with different expected results. E.g. being on the debt summary page, entering £50 balance and a repayment amount of £100 would expect 1 month.
+
+**Jira mapping: where would this scenario's acceptance criteria live in a Jira story, and where should the .feature file live? (Hint: the repo is the source of truth; the ticket should link to it, not duplicate it.)**
+
+The .feature file should be in the repo by the code. This can be linked directly in Jira to save writing out acceptance criteria twice - however an initial draft by a product owner (for example) could be direct in Jira.
+
+#### Export Candidates
+
+| File                                                                             | App-specific parts to generalise                                                                                                                                    | Status         | Module |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ------ |
+| `playwright.config.ts`                                                           | Port `3000` (appears in `baseURL` and `webServer.url`); `npm run dev` start command; `features/**/*.feature` and `features/steps/**/*.ts` paths; 10s `timeout`      | _experimental_ | 2      |
+| `vitest.config.ts`                                                               | `src/**/*.test.{ts,tsx}` include pattern (depends on the app's source layout)                                                                                       | _experimental_ | 2      |
+| `package.json` scripts (`test:unit`, `test:acceptance`)                          | Script names are generic. `bddgen && playwright test` assumes the Playwright BDD setup                                                                              | _experimental_ | 2      |
+| `.gitignore` additions (`.features-gen/`, `test-results/`, `playwright-report/`) | None; these are tool defaults                                                                                                                                       | _experimental_ | 2      |
+| `eslint.config.mjs` ignore entry (`.features-gen/**`)                            | None, apart from the Next.js ESLint preset the file sits in                                                                                                         | _experimental_ | 2      |
+| `features/steps/repayment-planner.steps.ts`                                      | Everything: the labels, the `/` route and the status role are this app's contract. Only the shape (parameterised `{int}` steps, role-based assertions) carries over | _experimental_ | 2      |

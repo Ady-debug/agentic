@@ -25,14 +25,14 @@ The `.feature` file is the only source of truth. Never edit `.features-gen/`.
 
 **Two different kinds of red** (brief section 2, steps 2-3)
 
-| Red | When it happens | What it means |
-| --- | --- | --- |
-| **Missing step** | `bddgen` fails *before* anything runs | A scenario line has no step definition. Cheap, instant, no app needed |
-| **Failing step** | Playwright runs and a step fails | The behaviour isn't built yet. This is the one we want the agent to fix |
+| Red              | When it happens                       | What it means                                                           |
+| ---------------- | ------------------------------------- | ----------------------------------------------------------------------- |
+| **Missing step** | `bddgen` fails _before_ anything runs | A scenario line has no step definition. Cheap, instant, no app needed   |
+| **Failing step** | Playwright runs and a step fails      | The behaviour isn't built yet. This is the one we want the agent to fix |
 
-**"Red for the right reason."** The failure must say the *feature* is missing ("can't find a field labelled Amount"), not that your tooling is broken (config error, server not starting, browser not installed, typo in a step). An agent given a red for the wrong reason will "fix" the wrong thing.
+**"Red for the right reason."** The failure must say the _feature_ is missing ("can't find a field labelled Amount"), not that your tooling is broken (config error, server not starting, browser not installed, typo in a step). An agent given a red for the wrong reason will "fix" the wrong thing.
 
-**Your step definitions are a contract.** The step `getByLabel("Amount")` says "the app must have an input labelled *Amount*". The human decides that contract; the agent must build to it, never change it to get green. Note that it uses accessible names (labels, roles) rather than CSS selectors. That's more robust and also pushes the app towards accessible markup.
+**Your step definitions are a contract.** The step `getByLabel("Amount")` says "the app must have an input labelled _Amount_". The human decides that contract; the agent must build to it, never change it to get green. Note that it uses accessible names (labels, roles) rather than CSS selectors. That's more robust and also pushes the app towards accessible markup.
 
 **Farley's layers (brief section 2), a first look.** Scenario (Gherkin) → steps (domain language) → protocol driver (browser calls). Today your steps call Playwright directly, which is fine for one scenario. We'll introduce a separate driver layer once there's enough duplication to justify it.
 
@@ -55,7 +55,7 @@ Read the [playwright-bdd first-test guide](https://vitalets.github.io/playwright
 
 ### 3. Write the scenario (5 min)
 
-Create `features/repayment-planner.feature` using the scenario from your notes. One scenario, declarative wording (describes *what*, not clicks).
+Create `features/repayment-planner.feature` using the scenario from your notes. One scenario, declarative wording (describes _what_, not clicks).
 
 ### 4. Create `playwright.config.ts` (5 min)
 
@@ -111,17 +111,17 @@ Create `features/steps/repayment-planner.steps.ts` from your notes. Use paramete
 
 Run `npm run test:acceptance` again. The default Next.js page has no calculator, so it should fail on the first `Amount` interaction. Check it against this table:
 
-| You see | Verdict | Fix |
-| --- | --- | --- |
-| Timeout finding a label/role (`Amount`, `status`) | ✅ Right reason | Leave it red. Done |
-| Browser executable not found | ❌ Tooling | `npx playwright install chromium` |
-| Web server didn't start / port in use | ❌ Tooling | Stop other dev servers, check `webServer` |
-| Missing step definitions | ❌ Typo in step text | Compare feature line to step string |
-| `Cannot find module` / TypeScript error | ❌ Config | Check paths in config |
+| You see                                           | Verdict              | Fix                                       |
+| ------------------------------------------------- | -------------------- | ----------------------------------------- |
+| Timeout finding a label/role (`Amount`, `status`) | ✅ Right reason      | Leave it red. Done                        |
+| Browser executable not found                      | ❌ Tooling           | `npx playwright install chromium`         |
+| Web server didn't start / port in use             | ❌ Tooling           | Stop other dev servers, check `webServer` |
+| Missing step definitions                          | ❌ Typo in step text | Compare feature line to step string       |
+| `Cannot find module` / TypeScript error           | ❌ Config            | Check paths in config                     |
 
 ### 8. Prepare track: list the business rules (5 min)
 
-In the learning log, write 4-6 plain-English rules for the repayment planner (e.g. "Months must be at least 1", "Result shows two decimal places"). Mark each as *scenario* (a business rule worth an acceptance test) or *unit test* (edge case). This is the lean-suite rule from brief section 3 and feeds Module 3.
+In the learning log, write 4-6 plain-English rules for the repayment planner (e.g. "Months must be at least 1", "Result shows two decimal places"). Mark each as _scenario_ (a business rule worth an acceptance test) or _unit test_ (edge case). This is the lean-suite rule from brief section 3 and feeds Module 3.
 
 ### 9. Commit
 
@@ -129,11 +129,11 @@ In the learning log, write 4-6 plain-English rules for the repayment planner (e.
 
 ## Check
 
-- [ ] `npm run test:unit` passes (and exits)
-- [ ] `npm run lint` passes with `.features-gen/` present
-- [ ] `npm run test:acceptance` fails with a timeout on the `Amount` label, not a tooling error
-- [ ] `git status` shows no generated files
-- [ ] You can explain the difference between the two reds without looking
+- [x] `npm run test:unit` passes (and exits)
+- [x] `npm run lint` passes with `.features-gen/` present
+- [x] `npm run test:acceptance` fails with a timeout on the `Amount` label, not a tooling error
+- [x] `git status` shows no generated files
+- [x] You can explain the difference between the two reds without looking
 
 ## Reflect
 
