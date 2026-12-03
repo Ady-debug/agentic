@@ -23,6 +23,8 @@ Reusable files to extract in Module 18. Status: _experimental_, _settled_ (used 
 | ---- | -------------------------------- | ------ | ------ |
 |      |                                  |        |        |
 
+## PHASE ONE
+
 ### Module 1: Foundations (27/11/26)
 
 Executable specifications are specifications that are tied to tests, allowing a machine to verify whether the system meets the specification. If a specification has to be read to be verified there is a risk this will drift over time, especially when involving agents.
@@ -103,7 +105,7 @@ describe('calculateMonthlyPayment', () => {
 
 These form part of the **_PREPARE_** step of the cycle.
 
-### Module 2: First Executable Spec (01/12/26)
+### Module 2: First Executable Spec (01/12/26 - 02/12/26)
 
 Tooling setup steps would be useful for team rollout.
 
@@ -113,7 +115,7 @@ Building out the steps file using a LLM to help craft these side by side reduces
 
 Expectation upon running `npm run test:acceptance` post step creation is that the test will time out looking for the balance step label - this is what the agent will use to drive development in line with acceptance tests.
 
-#### Future Scenarios to test (Business Rukes)
+#### Future Scenarios to test (Business Rules)
 
 - The term is never less than 1 month (e.g. repaying £50 at £100/month shows 1 month) - Business Rule
 - Money amounts must have two decimal places - Unit Test
@@ -144,3 +146,5 @@ The .feature file should be in the repo by the code. This can be linked directly
 | `.gitignore` additions (`.features-gen/`, `test-results/`, `playwright-report/`) | None; these are tool defaults                                                                                                                                       | _experimental_ | 2      |
 | `eslint.config.mjs` ignore entry (`.features-gen/**`)                            | None, apart from the Next.js ESLint preset the file sits in                                                                                                         | _experimental_ | 2      |
 | `features/steps/repayment-planner.steps.ts`                                      | Everything: the labels, the `/` route and the status role are this app's contract. Only the shape (parameterised `{int}` steps, role-based assertions) carries over | _experimental_ | 2      |
+
+### Module 2: First Executable Spec (03/12/26)
