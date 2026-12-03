@@ -148,3 +148,20 @@ The .feature file should be in the repo by the code. This can be linked directly
 | `features/steps/repayment-planner.steps.ts`                                      | Everything: the labels, the `/` route and the status role are this app's contract. Only the shape (parameterised `{int}` steps, role-based assertions) carries over | _experimental_ | 2      |
 
 ### Module 2: First Executable Spec (03/12/26)
+
+Jira tickets will form the prompt so must be clear and concise for working with both agents and humans. It should reference the `.feature` files, not copy and paste information, to avoid drift.
+
+It should be viewed if this task is suitable for agents, or too risky, maybe due to the sensitivity or the information or a lack of understanding at the point of work starting (such as a spike). Agentic changes should be well scoped and defined and could include bug fixes, test coverage improvements and small refactors.
+
+An `AGENTS.md` file is read into context every time so it needs to be kept short and clear;
+
+- **DO** include how to run things, definitions of done, protected paths, when to stop and ask
+- **DON'T** include step-by-step procedures (these should form SKILLS), long explanations or anything app specific that can change
+
+Being non-deterministic anything sent to an agent, such as through a `AGENTS.md` file is not enforced. This comes through introducing `CODEOWNERS`, spec guard and hooks as mechanical checks.
+
+#### Questions to answer
+
+**Today the red scenario will sit on main. Once CI is a required check, a permanently red scenario would block everything.**
+
+The use of `main` is just for simplicity in the tutorial. In a production workflow main should be production ready code and all agentic changes should be carried out on specific branches.
