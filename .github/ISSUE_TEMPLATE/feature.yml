@@ -1,0 +1,52 @@
+name: Feature
+title: "[Feature]: "
+description: A feature specified by executable scenarios, ready for an agent or human to action
+labels: ["feature"]
+body:
+  - type: checkboxes
+    id: suitability
+    attributes:
+      label: Suitability check
+      options:
+        - label: Behaviour is pinned down by scenarios (no open product questions)
+          required: true
+        - label: Feature is small enough for a single pull request
+          required: true
+        - label: Feature does not relate to an active incident
+          required: true
+        - label: Feature is not related to security, auth or handling PII
+          required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why this is needed and any background the scenarios don't capture
+    validations:
+      required: true
+  - type: textarea
+    id: scenarios
+    attributes:
+      label: Scenario file(s)
+      description: Path(s) to .feature files committed on the feature branch and tests failing
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: Contract
+      description: The technical interface and constraints that must be respected, not covered by scenarios (What shape the code must take e.g. data shapes, error behaviour, non-functional constraints, compatibility rules, files/folders to touch/reuse and public interfaces). Write 'None – scenarios are the full spec' if not applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: Which areas of the codebase should not be amended to avoid gold-plating, which behaviours or features to exclude. List protected paths here or link where they're defined.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        ## Definition of Done
+        - All automated checks pass (scenario tests, unit tests, lint, protected-path check)
+        - PR approved and merged

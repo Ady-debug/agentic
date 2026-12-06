@@ -23,6 +23,8 @@ Reusable files to extract in Module 18. Status: _experimental_, _settled_ (used 
 | ---- | -------------------------------- | ------ | ------ |
 |      |                                  |        |        |
 
+## PHASE ONE
+
 ### Module 1: Foundations (27/11/26)
 
 Executable specifications are specifications that are tied to tests, allowing a machine to verify whether the system meets the specification. If a specification has to be read to be verified there is a risk this will drift over time, especially when involving agents.
@@ -103,7 +105,7 @@ describe('calculateMonthlyPayment', () => {
 
 These form part of the **_PREPARE_** step of the cycle.
 
-### Module 2: First Executable Spec (01/12/26)
+### Module 2: First Executable Spec (01/12/26 - 02/12/26)
 
 Tooling setup steps would be useful for team rollout.
 
@@ -113,7 +115,7 @@ Building out the steps file using a LLM to help craft these side by side reduces
 
 Expectation upon running `npm run test:acceptance` post step creation is that the test will time out looking for the balance step label - this is what the agent will use to drive development in line with acceptance tests.
 
-#### Future Scenarios to test (Business Rukes)
+#### Future Scenarios to test (Business Rules)
 
 - The term is never less than 1 month (e.g. repaying £50 at £100/month shows 1 month) - Business Rule
 - Money amounts must have two decimal places - Unit Test
@@ -144,3 +146,22 @@ The .feature file should be in the repo by the code. This can be linked directly
 | `.gitignore` additions (`.features-gen/`, `test-results/`, `playwright-report/`) | None; these are tool defaults                                                                                                                                       | _experimental_ | 2      |
 | `eslint.config.mjs` ignore entry (`.features-gen/**`)                            | None, apart from the Next.js ESLint preset the file sits in                                                                                                         | _experimental_ | 2      |
 | `features/steps/repayment-planner.steps.ts`                                      | Everything: the labels, the `/` route and the status role are this app's contract. Only the shape (parameterised `{int}` steps, role-based assertions) carries over | _experimental_ | 2      |
+
+### Module 2: First Executable Spec (03/12/26)
+
+Jira tickets will form the prompt so must be clear and concise for working with both agents and humans. It should reference the `.feature` files, not copy and paste information, to avoid drift.
+
+It should be viewed if this task is suitable for agents, or too risky, maybe due to the sensitivity or the information or a lack of understanding at the point of work starting (such as a spike). Agentic changes should be well scoped and defined and could include bug fixes, test coverage improvements and small refactors.
+
+An `AGENTS.md` file is read into context every time so it needs to be kept short and clear;
+
+- **DO** include how to run things, definitions of done, protected paths, when to stop and ask
+- **DON'T** include step-by-step procedures (these should form SKILLS), long explanations or anything app specific that can change
+
+Being non-deterministic anything sent to an agent, such as through a `AGENTS.md` file is not enforced. This comes through introducing `CODEOWNERS`, spec guard and hooks as mechanical checks.
+
+#### Questions to answer
+
+**Today the red scenario will sit on main. Once CI is a required check, a permanently red scenario would block everything.**
+
+The use of `main` is just for simplicity in the tutorial. In a production workflow main should be production ready code and all agentic changes should be carried out on specific branches.
