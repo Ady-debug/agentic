@@ -147,7 +147,7 @@ The .feature file should be in the repo by the code. This can be linked directly
 | `eslint.config.mjs` ignore entry (`.features-gen/**`)                            | None, apart from the Next.js ESLint preset the file sits in                                                                                                         | _experimental_ | 2      |
 | `features/steps/repayment-planner.steps.ts`                                      | Everything: the labels, the `/` route and the status role are this app's contract. Only the shape (parameterised `{int}` steps, role-based assertions) carries over | _experimental_ | 2      |
 
-### Module 2: First Executable Spec (03/12/26)
+### Module 3: Agent Ready Issuse and AGENTS.md (03/12/26)
 
 Jira tickets will form the prompt so must be clear and concise for working with both agents and humans. It should reference the `.feature` files, not copy and paste information, to avoid drift.
 
@@ -165,3 +165,13 @@ Being non-deterministic anything sent to an agent, such as through a `AGENTS.md`
 **Today the red scenario will sit on main. Once CI is a required check, a permanently red scenario would block everything.**
 
 The use of `main` is just for simplicity in the tutorial. In a production workflow main should be production ready code and all agentic changes should be carried out on specific branches.
+
+**Which parts of the issue were hard to write? Those are the parts a team will skip under pressure. Should they be required fields? Who fills this in**
+
+Creating a good contract and out of scope section were difficult to think up. Focused training is required around this area as it is key to the success of the workflow. A developer should lead on this but ultimately any squad member should be able to contribute. Training should also cover how this could be linked to Jira.
+
+#### Export candidates
+
+`.github/ISSUE_TEMPLATE/feature.yml` and `AGENTS.md` (these are demo app specific so will require some alterations), `agent-ready` label.
+
+**Open question (decide in Module 5):** where does the red scenario live once CI is required? Leaning towards feature branches, with `main` always green. The alternative is tagging unfinished scenarios `@wip` and excluding them from the required check. That keeps red specs visible on `main`, but the tag can be used to hide failing tests unless it's protected.

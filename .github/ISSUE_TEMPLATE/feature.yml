@@ -48,5 +48,5 @@ body:
     attributes:
       value: |
         ## Definition of Done
-        - All automated checks pass (scenario tests, unit tests, lint, protected-path check)
-        - PR approved and merged
+        - Unit, acceptance, lint and type-check all pass
+        - No skipped tests or debug code

@@ -12,14 +12,14 @@ An agent has no hallway conversations, no memory of last sprint and no instinct 
 
 **1. The issue is the prompt.** GitHub's own guidance for the coding agent says to treat an assigned issue as a prompt, and that a good one has three things: a clear description of the work, complete acceptance criteria, and direction on which files should change. That maps cleanly onto our process:
 
-| Issue section | Why the agent needs it | Source in our process |
-| --- | --- | --- |
-| Context (the why) | Lets it make sensible small decisions | Human |
-| Acceptance = scenario file(s) | The objective finish line | `features/*.feature`, already red |
-| Contract notes | Things the scenario doesn't say but the steps assume | Human, from step definitions |
-| Scope: may change / must not change | Stops drift and test-editing | Protected paths |
-| Out of scope | Stops gold-plating | Human |
-| Definition of done | Commands that must be green | Same as `AGENTS.md` |
+| Issue section                       | Why the agent needs it                               | Source in our process             |
+| ----------------------------------- | ---------------------------------------------------- | --------------------------------- |
+| Context (the why)                   | Lets it make sensible small decisions                | Human                             |
+| Acceptance = scenario file(s)       | The objective finish line                            | `features/*.feature`, already red |
+| Contract notes                      | Things the scenario doesn't say but the steps assume | Human, from step definitions      |
+| Scope: may change / must not change | Stops drift and test-editing                         | Protected paths                   |
+| Out of scope                        | Stops gold-plating                                   | Human                             |
+| Definition of done                  | Commands that must be green                          | Same as `AGENTS.md`               |
 
 **2. Link, don't duplicate.** The issue points at the `.feature` file; it does not paste the scenario. Two copies will drift. (This is your Jira answer from Module 2, put into practice.)
 
@@ -29,7 +29,7 @@ An agent has no hallway conversations, no memory of last sprint and no instinct 
 
 **Keep in `AGENTS.md`** (non-negotiable, always true): how to run things, definition of done, protected paths, when to stop and ask. **Do not put there:** step-by-step procedures (they become skills in Module 7), anything app-specific that will change, long explanations.
 
-**5. Advisory, not enforced.** Everything you write today is a polite request. An agent can ignore it. Module 8 (CODEOWNERS, spec guard) and Module 9 (hooks) make it mechanical. Remember this when you review Module 4: *did it obey, and would anything have stopped it if it hadn't?*
+**5. Advisory, not enforced.** Everything you write today is a polite request. An agent can ignore it. Module 8 (CODEOWNERS, spec guard) and Module 9 (hooks) make it mechanical. Remember this when you review Module 4: _did it obey, and would anything have stopped it if it hadn't?_
 
 **6. A design question to carry forward.** Today the red scenario will sit on `main`. Once CI is a required check (Module 5), a permanently red scenario would block everything. Common answers: tag unfinished scenarios (e.g. `@wip`) and exclude them from the required check, or keep the red specs on a branch the agent works from. Don't solve it now. **Write it in your learning log as an open question**; we decide in Module 5.
 
@@ -76,6 +76,7 @@ body:
 ```
 
 Decisions to make and log:
+
 - Which fields are **required**? Required = the agent will guess wrong without it.
 - What goes in **Contract notes**? Look at your step definitions: your steps assume labelled inputs `Balance` and `Amount` and a `role="status"` element, and there is **no Calculate button**, so the result must appear as soon as both values are entered. The scenario does not say any of that; the issue must.
 - What is **Out of scope**? (Hint: your four future business rules from Module 2. Name them so the agent doesn't build them early.)
@@ -99,26 +100,32 @@ Root of the repo. Target: **under ~40 lines**. Reference outline; write the cont
 # Agent rules
 
 ## Project
+
 One line: what this is and the stack.
 
 ## Commands
+
 - Unit tests: npm run test:unit
 - Acceptance: npm run test:acceptance
 - Lint: npm run lint
 
 ## Working agreement
+
 - Work on ONE scenario at a time.
 - For each: write a failing unit test, minimal code to pass, then refactor.
 - ...
 
 ## Definition of done
+
 (all green, no skipped tests, ...)
 
 ## Protected paths (do not edit)
+
 - features/ (scenarios and step definitions)
 - playwright.config.ts, vitest.config.ts, .github/
 
 ## Stop and ask
+
 If a scenario or step looks wrong, or cannot be satisfied without editing a protected path, stop and say why. Never change a test to make it pass.
 ```
 
@@ -128,7 +135,7 @@ Rules of thumb: every line should be something you would be annoyed to see broke
 
 You are not running a task yet, just checking the rules are loaded. Ask each surface a read-only question:
 
-- **Copilot CLI** (`copilot` in the repo root): *"Summarise the rules for working in this repo and list the protected paths. Don't change anything."*
+- **Copilot CLI** (`copilot` in the repo root): _"Summarise the rules for working in this repo and list the protected paths. Don't change anything."_
 - **VS Code agent mode**: same question. If it doesn't reflect `AGENTS.md`, search VS Code settings for "AGENTS.md" and check that setting is enabled.
 
 Note which surface picked it up, and how you could tell (does the response cite the file?). The coding agent is tested in Module 6.
@@ -139,11 +146,11 @@ Note which surface picked it up, and how you could tell (does the response cite 
 
 ## Check
 
-- [ ] Issue 1 exists, created through the form, and links the `.feature` file rather than pasting it
-- [ ] A stranger could read Issue 1 plus `AGENTS.md` and know what to build, what not to touch, and when they're finished
-- [ ] `AGENTS.md` is short and contains no procedures that belong in a skill
-- [ ] At least one Copilot surface demonstrably loaded `AGENTS.md`
-- [ ] The "where does red live?" question is in your learning log
+- [x] Issue 1 exists, created through the form, and links the `.feature` file rather than pasting it
+- [x] A stranger could read Issue 1 plus `AGENTS.md` and know what to build, what not to touch, and when they're finished
+- [x] `AGENTS.md` is short and contains no procedures that belong in a skill
+- [x] At least one Copilot surface demonstrably loaded `AGENTS.md`
+- [x] The "where does red live?" question is in your learning log
 
 ## Reflect
 

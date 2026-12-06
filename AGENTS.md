@@ -22,9 +22,9 @@ Work on ONE scenario from `features/*.feature` at a time:
 ## Rules
 
 - Write only what the current scenario needs. No speculative features, options or abstractions
-- Don't edit `features/` (scenarios or steps) or add/update dependencies without asking
+- Don't edit these without asking: `features/`, `playwright.config.ts`, `vitest.config.ts`, `eslint.config.mjs`, `.github/`, or dependencies and scripts in `package.json`
 - Re-use existing steps. Never add near-duplicates or "v2" scenarios
-- Never change tests to get green. Fix the code, or tell me the test is wrong
+- Never change tests or test/lint config to get green. Fix the code, or tell me the test is wrong
 - Edge cases go in unit tests. Test behaviour, not internals
 
 ## Definition of Done
