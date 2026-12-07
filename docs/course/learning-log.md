@@ -147,7 +147,7 @@ The .feature file should be in the repo by the code. This can be linked directly
 | `eslint.config.mjs` ignore entry (`.features-gen/**`)                            | None, apart from the Next.js ESLint preset the file sits in                                                                                                         | _experimental_ | 2      |
 | `features/steps/repayment-planner.steps.ts`                                      | Everything: the labels, the `/` route and the status role are this app's contract. Only the shape (parameterised `{int}` steps, role-based assertions) carries over | _experimental_ | 2      |
 
-### Module 2: First Executable Spec (03/12/26)
+### Module 3: Agent Ready Issue and AGENTS.md (03/12/26 - 06/12/26)
 
 Jira tickets will form the prompt so must be clear and concise for working with both agents and humans. It should reference the `.feature` files, not copy and paste information, to avoid drift.
 
