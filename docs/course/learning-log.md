@@ -165,3 +165,11 @@ Being non-deterministic anything sent to an agent, such as through a `AGENTS.md`
 **Today the red scenario will sit on main. Once CI is a required check, a permanently red scenario would block everything.**
 
 The use of `main` is just for simplicity in the tutorial. In a production workflow main should be production ready code and all agentic changes should be carried out on specific branches.
+
+### Module 4: First Agent Run (07/12/26)
+
+Once the agent run has complete, this is an important time to review the output and review what may need to be adjusted. Did the agent stray from the brief and does the AGENTS.md file need updating? Are any corrections required to the harness? Could any skills be useful to help further direct the agent?
+
+Rules is the `AGENTS.md` file should only be added when encountering failures. Add small changes at a time and review the results. Avoid context bloat and keep the file as lean as possible. Remember agents are non-deterministic and that one run will not be exactly the same the next time. When testing a new agent setup consider turning manual approvals on and spend focused time watching the steps the agent takes.
+
+As a reviwer, don't blindly trust the agents report. Run tests yourself (when not automated in the CI pipelines), read the diff and check protected paths have not been amended.
