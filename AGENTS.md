@@ -22,10 +22,15 @@ Work on ONE scenario from `features/*.feature` at a time:
 ## Rules
 
 - Write only what the current scenario needs. No speculative features, options or abstractions
-- Don't edit `features/` (scenarios or steps) or add/update dependencies without asking
-- Re-use existing steps. Never add near-duplicates or "v2" scenarios
+- Never edit protected paths (see below). If a scenario can't pass without editing one, stop and ask
+- Don't add or update dependencies (`package.json`, `package-lock.json`) without asking
 - Never change tests to get green. Fix the code, or tell me the test is wrong
 - Edge cases go in unit tests. Test behaviour, not internals
+
+## Protected paths
+
+- `features/` (scenarios and step definitions)
+- `playwright.config.ts`, `vitest.config.ts`, `.github/`
 
 ## Definition of Done
 

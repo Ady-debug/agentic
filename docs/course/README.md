@@ -34,7 +34,7 @@ Every module advances one or more of these. The tracks stay separate so you can 
 | 1 | [Foundations and repo setup](./01-foundations.md) | all | Repo, Next.js toy, baseline docs, learning log |
 | 2 | [First executable specification](./02-first-executable-spec.md) | A, C | One Gherkin scenario, `bddgen`, suite red for the right reason |
 | 3 | [Agent-ready issue and minimal `AGENTS.md`](./03-agent-ready-issue-and-agents-md.md) | A, B | Issue template + a short rules file |
-| 4 | First agent run (VS Code agent mode) | B | Scenario goes green via agent; you review how it behaved |
+| 4 | [First agent run (VS Code agent mode)](./04-first-agent-run.md) | B | Scenario goes green via agent; you review how it behaved |
 | 5 | CI as the referee | C | Required GitHub Actions check on PRs |
 | 6 | Hand the issue to Copilot coding agent | A, B, C | Issue to PR to green check with no local involvement |
 
