@@ -193,3 +193,11 @@ Workflow files must be stored in `.github/workflow` with a `.yml` file extension
 | `.github/workflows/ci.yml`                                          | Node version (`24`); `npm run` script names (`lint`, `typecheck`, `test:unit`, `test:acceptance`); the Playwright browser install step; artifact paths (`playwright-report/`, `test-results/`). The job name `verify` must match the ruleset | _experimental_ | 5      |
 | Ruleset settings (`main protection`, **not in the repo**)           | Checklist to recreate per repo: restrict deletions, block force pushes, require PR (0 approvals while solo), require status check `verify`, empty bypass list. Required check name must match the workflow job name                          | _experimental_ | 5      |
 | `playwright.config.ts` `webServer` block (`process.env.CI` pattern) | Port `3000`; `npm run build && npm run start` production commands; `120_000` timeout (covers the build). The pattern of dev server locally and production build in CI carries over to other stacks                                           | _experimental_ | 5      |
+
+### Module 6: Hand Issue to Coding Agent (14/12/26)
+
+Once a ticket is handed to an agent, it is important to remember that any amendment from this point will not be picked up. It is important to ensure tickets are updated with as much information as necessary before starting. Agents should be steered with comments on the PR.
+
+As agents run in throwaway environments, it starts with a blank machine requiring dependencies to be installed before acceptance tests are run. It can work this out itself however there is the option of using a `copilot-setup=steps.yml` file saved in the Github workflows folder.
+
+When assigning to an agent, it is possible to select a **base branch**, by default the agent always branches from main. This is useful when creating scenarios on a base branch for the agent to then use.
