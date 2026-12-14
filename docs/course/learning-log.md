@@ -173,3 +173,15 @@ Once the agent run has complete, this is an important time to review the output 
 Rules is the `AGENTS.md` file should only be added when encountering failures. Add small changes at a time and review the results. Avoid context bloat and keep the file as lean as possible. Remember agents are non-deterministic and that one run will not be exactly the same the next time. When testing a new agent setup consider turning manual approvals on and spend focused time watching the steps the agent takes.
 
 As a reviwer, don't blindly trust the agents report. Run tests yourself (when not automated in the CI pipelines), read the diff and check protected paths have not been amended.
+
+### Module 5: CI as the referee (09/12/26)
+
+Scenarios and steps should be committed on a feature branch whilst "red" and only be merged to "main" once green. This is the ensure the main branch remains production ready.
+
+Human review before merge remains critical. The Copilot cloud agent has no access to Actions secrets, and its PRs don't run workflows until a human approves them. It does see any secrets added to the Agents store. Local agents (VS Code, CLI) run with your own credentials, so keep secrets out of the repo and `.env` files and keep approvals on.
+
+Scoping the GitHub Actions to `contents: read` limits permissions to the repos code (reading files) following the principle of least privilege.
+
+Workflow files must be stored in `.github/workflow` with a `.yml` file extension.
+
+`npm: ci` stands for "clean install" and not "continuous integration" and is a built in npm command. It uses the package-lock.json exact versions, wipes all existing node modules and errors out if any files are out of sync. Using npm install can resolve newer versions and accidentally test different dependencies from those trusted locally.
