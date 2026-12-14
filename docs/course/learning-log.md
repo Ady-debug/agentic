@@ -185,3 +185,11 @@ Scoping the GitHub Actions to `contents: read` limits permissions to the repos c
 Workflow files must be stored in `.github/workflow` with a `.yml` file extension.
 
 `npm: ci` stands for "clean install" and not "continuous integration" and is a built in npm command. It uses the package-lock.json exact versions, wipes all existing node modules and errors out if any files are out of sync. Using npm install can resolve newer versions and accidentally test different dependencies from those trusted locally.
+
+#### Export Candidates
+
+| File                                                                | App-specific parts to generalise                                                                                                                                                                                                             | Status         | Module |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ------ |
+| `.github/workflows/ci.yml`                                          | Node version (`24`); `npm run` script names (`lint`, `typecheck`, `test:unit`, `test:acceptance`); the Playwright browser install step; artifact paths (`playwright-report/`, `test-results/`). The job name `verify` must match the ruleset | _experimental_ | 5      |
+| Ruleset settings (`main protection`, **not in the repo**)           | Checklist to recreate per repo: restrict deletions, block force pushes, require PR (0 approvals while solo), require status check `verify`, empty bypass list. Required check name must match the workflow job name                          | _experimental_ | 5      |
+| `playwright.config.ts` `webServer` block (`process.env.CI` pattern) | Port `3000`; `npm run build && npm run start` production commands; `120_000` timeout (covers the build). The pattern of dev server locally and production build in CI carries over to other stacks                                           | _experimental_ | 5      |
