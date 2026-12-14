@@ -35,7 +35,7 @@ Every module advances one or more of these. The tracks stay separate so you can 
 | 2 | [First executable specification](./02-first-executable-spec.md) | A, C | One Gherkin scenario, `bddgen`, suite red for the right reason |
 | 3 | [Agent-ready issue and minimal `AGENTS.md`](./03-agent-ready-issue-and-agents-md.md) | A, B | Issue template + a short rules file |
 | 4 | [First agent run (VS Code agent mode)](./04-first-agent-run.md) | B | Scenario goes green via agent; you review how it behaved |
-| 5 | CI as the referee | C | Required GitHub Actions check on PRs |
+| 5 | [CI as the referee](./05-ci-as-the-referee.md) | C | Required GitHub Actions check on PRs |
 | 6 | Hand the issue to Copilot coding agent | A, B, C | Issue to PR to green check with no local involvement |
 
 *Checkpoint after Module 6:* you can demo the whole loop. Write a one-page "what surprised me" note.
