@@ -22,7 +22,7 @@ export default function Home() {
             type="number"
             value={balance}
             onChange={(e) => setBalance(e.target.value)}
-            className="rounded border border-zinc-300 p-2 text-black"
+            className="rounded border border-zinc-300 bg-white p-2 text-black"
           />
         </label>
         <label className="flex flex-col gap-1 text-zinc-800 dark:text-zinc-200">
@@ -31,7 +31,7 @@ export default function Home() {
             type="number"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
-            className="rounded border border-zinc-300 p-2 text-black"
+            className="rounded border border-zinc-300 bg-white p-2 text-black"
           />
         </label>
         <p role="status" className="text-xl text-black dark:text-zinc-50">
