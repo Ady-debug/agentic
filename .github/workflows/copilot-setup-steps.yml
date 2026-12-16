@@ -3,8 +3,6 @@ name: Copilot Setup Steps
 on:
   # These triggers are for self checks, and will run when this file is changed to catch any errors early
   workflow_dispatch:
-  push:
-    paths: [.github/workflows/copilot-setup-steps.yml]
   pull_request:
     paths: [.github/workflows/copilot-setup-steps.yml]
 
