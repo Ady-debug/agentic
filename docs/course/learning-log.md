@@ -200,4 +200,6 @@ Once a ticket is handed to an agent, it is important to remember that any amendm
 
 As agents run in throwaway environments, it starts with a blank machine requiring dependencies to be installed before acceptance tests are run. It can work this out itself however there is the option of using a `copilot-setup=steps.yml` file saved in the Github workflows folder.
 
-When assigning to an agent, it is possible to select a **base branch**, by default the agent always branches from main. This is useful when creating scenarios on a base branch for the agent to then use.
+When assigning to an agent through the GitHub UI, it is possible to select a **base branch**, by default the agent always branches from main. This is useful when creating scenarios on a base branch for the agent to then use. If using co-pilot/VS Code, your current branch will be the default.
+
+There is a 2 stage PR process. The agent will merge back into the feature branch, then you will raise the PR to merge into main once you are happy with the agents work.
