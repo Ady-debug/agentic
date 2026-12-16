@@ -8,3 +8,9 @@ Feature: Repayment planner
     When I enter a balance of £1200
     And I enter a monthly repayment amount of £100
     Then my repayment term is 12 months
+
+  Scenario: Repayment term is rounded up to the next whole month
+    Given I am on the debt summary screen
+    When I enter a balance of £1000
+    And I enter a monthly repayment amount of £300
+    Then my repayment term is 4 months
