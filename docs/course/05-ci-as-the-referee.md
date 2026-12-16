@@ -4,25 +4,25 @@
 
 ## Why
 
-Right now *you* are the referee. In Module 4 you re-ran every command and read the diff because nothing else would. That does not scale to a team, and it does not work at all when the author is a cloud agent working while you are asleep.
+Right now _you_ are the referee. In Module 4 you re-ran every command and read the diff because nothing else would. That does not scale to a team, and it does not work at all when the author is a cloud agent working while you are asleep.
 
 This module moves the verification into GitHub: every pull request runs the same gates, and **main refuses anything red**. From here on, "the agent says it's done" stops mattering; "the check is green" is the only claim that counts.
 
 ## Concepts (read, ~8 min)
 
-**1. Two different things: a check and a *required* check.** A workflow that runs and fails is only a red badge; you can still merge. It becomes a referee only when a **ruleset** says "this check must pass before merge". Most teams stop at the first and wonder why red code still ships.
+**1. Two different things: a check and a _required_ check.** A workflow that runs and fails is only a red badge; you can still merge. It becomes a referee only when a **ruleset** says "this check must pass before merge". Most teams stop at the first and wonder why red code still ships.
 
 **2. Same commands everywhere.** The workflow calls the `npm run` scripts from `AGENTS.md`, nothing else. Whatever the agent runs locally is exactly what CI runs. If the two ever diverge, you get "works on my machine" for agents. This is also why the scripts matter for exporting to Angular or .NET later: only the script bodies change.
 
 **3. Where does red live? (the open question from Module 3).** A scenario written before the code is red by design. If it lands on `main`, a required check would block everyone. Options:
 
-| Option | How it works | Verdict |
-| --- | --- | --- |
-| **A. Spec branch** | Scenarios and steps are committed on the feature branch (red). The agent works on that same branch. The PR only merges once green. `main` is always green | **Recommended.** Nothing hidden; the failing-test-first commit is in the history; matches the wording already in your issue form |
-| B. `@wip` tag on `main` | Red scenarios merge with a tag that CI excludes; the implementer removes the tag | Rejected for now: scenarios on `main` that don't run are the silent kind of change the brief warns about, and removing the tag means editing a protected path |
-| C. Separate "pending" folder | Move specs into `features/` when done | Rejected for now: moving files is itself a spec change, and it breaks "scenario files stay put" |
+| Option                       | How it works                                                                                                                                              | Verdict                                                                                                                                                       |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **A. Spec branch**           | Scenarios and steps are committed on the feature branch (red). The agent works on that same branch. The PR only merges once green. `main` is always green | **Recommended.** Nothing hidden; the failing-test-first commit is in the history; matches the wording already in your issue form                              |
+| B. `@wip` tag on `main`      | Red scenarios merge with a tag that CI excludes; the implementer removes the tag                                                                          | Rejected for now: scenarios on `main` that don't run are the silent kind of change the brief warns about, and removing the tag means editing a protected path |
+| C. Separate "pending" folder | Move specs into `features/` when done                                                                                                                     | Rejected for now: moving files is itself a spec change, and it breaks "scenario files stay put"                                                               |
 
-Write your own decision and reasoning in the learning log; you may disagree with me. The point is that it is a *decision*, not an accident. Option A has one cost: the coding agent normally branches from `main`. Module 6 deals with that.
+Write your own decision and reasoning in the learning log; you may disagree with me. The point is that it is a _decision_, not an accident. Option A has one cost: the coding agent normally branches from `main`. Module 6 deals with that.
 
 **4. Pull requests from agents need a human to unlock CI.** GitHub's Copilot cloud agent does not run Actions workflows automatically on its own pushes. Someone clicks **Approve and run workflows** in the PR. This is a deliberate safety feature (workflows can access secrets), not a bug. Expect it in Module 6.
 
@@ -35,7 +35,7 @@ Write your own decision and reasoning in the learning log; you may disagree with
 ### 0. Pre-flight (3 min)
 
 - Make sure `main` is up to date and green locally (it is, I checked; confirm).
-- Add the Module 4 observation to your log if it isn't there: *the agent's UI was unreadable (input text colour)*. The issue said "styling is the agent's call". Is that a gap in the contract, or something a pipeline check (accessibility/contrast) should catch? Park it; it comes back in Module 10.
+- Add the Module 4 observation to your log if it isn't there: _the agent's UI was unreadable (input text colour)_. The issue said "styling is the agent's call". Is that a gap in the contract, or something a pipeline check (accessibility/contrast) should catch? Park it; it comes back in Module 10.
 
 ### 1. Create the workflow (10 min)
 
@@ -83,6 +83,7 @@ jobs:
 ```
 
 Decisions:
+
 - The job is called `verify`. **That name is what you'll require**, so don't rename it later without updating the ruleset.
 - Add the failure-artifact step yourself (`if: failure()`; look up `actions/upload-artifact`). When CI is red for an agent PR you will want the Playwright trace.
 - Why `npm ci` and not `npm install`?
@@ -122,7 +123,7 @@ GitHub UI: **Settings → Rules → Rulesets → New ruleset → New branch rule
 - Name: `main protection`; Enforcement: **Active**.
 - Target branches: **Include default branch**.
 - Tick: **Restrict deletions**, **Block force pushes**, **Require a pull request before merging** (required approvals: `0` while you're solo; you can't approve your own PR. Module 8 adds code owner review).
-- Tick **Require status checks to pass** and add `verify`. A check only appears in the picker *after it has run once*, which is why step 3 comes first.
+- Tick **Require status checks to pass** and add `verify`. A check only appears in the picker _after it has run once_, which is why step 3 comes first.
 - Leave the **bypass list empty**. If you can bypass your own rule, you'll skip it the first time it's inconvenient, and so will your team.
 
 Read the ruleset docs for what each option does, and refer back to them rather than trusting my labels, since the UI changes.
@@ -147,25 +148,25 @@ In the learning log: your decision on where red lives, and the CI duration. Add 
 
 ## Check
 
-- [ ] CI is green on `main` and on a PR, and you read the logs of one run
-- [ ] `verify` is a **required** check and the ruleset has an empty bypass list
-- [ ] Your rounding-up PR is **draft, red, and unmergeable** because of the failing check
-- [ ] You can explain why CI builds production code, and why `.github/` is yours not the agent's
-- [ ] "Where does red live?" has a written decision in your log
+- [x] CI is green on `main` and on a PR, and you read the logs of one run
+- [x] `verify` is a **required** check and the ruleset has an empty bypass list
+- [x] Your rounding-up PR is **draft, red, and unmergeable** because of the failing check
+- [x] You can explain why CI builds production code, and why `.github/` is yours not the agent's
+- [x] "Where does red live?" has a written decision in your log
 
 ## Reflect
 
 - Compare how it felt reviewing Module 4 (you re-ran everything) with a red X on a PR. What can you now stop doing by hand?
 - What does CI **not** check yet? (Hint: it can't tell if the agent edited `features/`. Try to name two more gaps; they map to Modules 8, 10 and 11.)
 - Is `verify` as one job right, or should lint/type/unit/acceptance be separate jobs? Think about failure feedback speed versus setup cost.
-- **Jira mapping:** the required check is the equivalent of a Definition of Done that is *enforced*, not ticked by hand. What in your current Jira workflow is a manual tick that could become a required check? Also: how would a Jira ticket know the PR's check status? (Look at GitHub for Jira and smart commits later in Module 17.)
+- **Jira mapping:** the required check is the equivalent of a Definition of Done that is _enforced_, not ticked by hand. What in your current Jira workflow is a manual tick that could become a required check? Also: how would a Jira ticket know the PR's check status? (Look at GitHub for Jira and smart commits later in Module 17.)
 
 ## Experiments (pick at least one)
 
 1. **Break each gate on purpose,** one at a time on a throwaway branch: lint error, type error, failing unit test, failing scenario. Which step goes red, how fast, and is the message clear enough for an agent to act on?
 2. **Try to merge red.** With your ruleset on, can you? What about with a bypass for yourself? Why does the ruleset matter more than the workflow?
 3. **Time it.** Run it three times. What is the median? Which step dominates? (You'll set a budget for this in Module 10.)
-4. **Skip the check by path.** Add `paths-ignore: ["docs/**"]` to the trigger and open a docs-only PR. What happens to a *required* check that never runs? (Look it up, then decide whether to keep it.)
+4. **Skip the check by path.** Add `paths-ignore: ["docs/**"]` to the trigger and open a docs-only PR. What happens to a _required_ check that never runs? (Look it up, then decide whether to keep it.)
 
 ## Log it
 

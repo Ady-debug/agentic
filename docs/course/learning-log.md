@@ -185,3 +185,21 @@ Scoping the GitHub Actions to `contents: read` limits permissions to the repos c
 Workflow files must be stored in `.github/workflow` with a `.yml` file extension.
 
 `npm: ci` stands for "clean install" and not "continuous integration" and is a built in npm command. It uses the package-lock.json exact versions, wipes all existing node modules and errors out if any files are out of sync. Using npm install can resolve newer versions and accidentally test different dependencies from those trusted locally.
+
+#### Export Candidates
+
+| File                                                                | App-specific parts to generalise                                                                                                                                                                                                             | Status         | Module |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ------ |
+| `.github/workflows/ci.yml`                                          | Node version (`24`); `npm run` script names (`lint`, `typecheck`, `test:unit`, `test:acceptance`); the Playwright browser install step; artifact paths (`playwright-report/`, `test-results/`). The job name `verify` must match the ruleset | _experimental_ | 5      |
+| Ruleset settings (`main protection`, **not in the repo**)           | Checklist to recreate per repo: restrict deletions, block force pushes, require PR (0 approvals while solo), require status check `verify`, empty bypass list. Required check name must match the workflow job name                          | _experimental_ | 5      |
+| `playwright.config.ts` `webServer` block (`process.env.CI` pattern) | Port `3000`; `npm run build && npm run start` production commands; `120_000` timeout (covers the build). The pattern of dev server locally and production build in CI carries over to other stacks                                           | _experimental_ | 5      |
+
+### Module 6: Hand Issue to Coding Agent (14/12/26)
+
+Once a ticket is handed to an agent, it is important to remember that any amendment from this point will not be picked up. It is important to ensure tickets are updated with as much information as necessary before starting. Agents should be steered with comments on the PR.
+
+As agents run in throwaway environments, it starts with a blank machine requiring dependencies to be installed before acceptance tests are run. It can work this out itself however there is the option of using a `copilot-setup=steps.yml` file saved in the Github workflows folder.
+
+When assigning to an agent through the GitHub UI, it is possible to select a **base branch**, by default the agent always branches from main. This is useful when creating scenarios on a base branch for the agent to then use. If using co-pilot/VS Code, your current branch will be the default.
+
+There is a 2 stage PR process. The agent will merge back into the feature branch, then you will raise the PR to merge into main once you are happy with the agents work.
