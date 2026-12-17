@@ -21,6 +21,8 @@ It is also the first time everything you built meets: the red scenario (Module 2
 | Agent PR → `feature/rounding-up` | Code and unit tests only                                | "Did it stay in scope, touch nothing protected, test behaviour?" |
 | `feature/rounding-up` → `main`   | The Gherkin diff (plus the code) and the required check | "Are these the right behaviours?"                                |
 
+**The second PR must not exist until the first is merged.** If a PR from `feature/rounding-up` into `main` is open while the agent PR targets `feature/rounding-up`, GitHub links them as a _stack_ and refuses to merge the agent PR until the PR below it is green. That PR is red by design (the scenario fails until the agent's code lands), so the stack deadlocks. Closing the lower PR does not undo it. Keep `feature/rounding-up` pushed but PR-less until step 7.
+
 **4. CI is gated for agent PRs.** GitHub does not run workflows on Copilot's pushes automatically; a human clicks **Approve and run workflows** (a deliberate safety step, since workflows can reach secrets). Read what the PR changes before you click: you are authorising code you haven't reviewed to run. Don't switch this protection off. Also note: your CI `on: pull_request` has no branch filter, so it also runs for PRs targeting your spec branch.
 
 **5. Copilot can't approve or merge its own work,** and that's good. But notice what **isn't** stopping it from editing `features/` yet: nothing. Your protection is still advisory. In this run you are again the mechanical check, via `git diff`. Module 8 fixes it.
@@ -29,7 +31,7 @@ It is also the first time everything you built meets: the red scenario (Module 2
 
 ## Pre-flight (10 min)
 
-I reviewed your repo. Module 5 is in good shape: `verify` is required, the bypass list is empty, the ruleset targets the default branch, and Issue 12 plus `feature/rounding-up` exist with a red second scenario. Housekeeping first:
+I reviewed your repo. Module 5 is in good shape: `verify` is required, the bypass list is empty, the ruleset targets the default branch, and Issue 12 plus `feature/rounding-up` exist with a red second scenario (pushed, no PR). Housekeeping first:
 
 1. **Don't commit the docs onto the spec branch.** You are on `feature/rounding-up` with uncommitted edits to the Module 5 doc and learning log. That branch must contain _only_ the scenario. Move the edits across:
    ```bash
@@ -93,7 +95,7 @@ Create `docs/course/runs/run-02.md` and write your predictions:
 
 ### 3. Assign Issue 12 (5 min)
 
-Sync your spec branch with main so it carries any CI fixes: `git switch feature/rounding-up && git merge main && git push` (or check it already has them). Don't add anything else to it. Then in GitHub:
+Sync your spec branch with `main` so it carries any CI fixes: `git fetch origin && git switch feature/rounding-up && git merge origin/main && git push` (or check it already has them). Use `origin/main`, because your local `main` may be stale. If `git push` complains about tracking, run `git push -u origin feature/rounding-up` once. Don't add anything else to it, and **don't open a PR for it** (see concept 3). Then in GitHub:
 
 1. Open Issue 12. In the sidebar, **Assignees → Copilot**.
 2. In the dialog, set the **base branch to `feature/rounding-up`**. Leave custom instructions **empty**: all guidance must come from the issue and `AGENTS.md`. Leave the model on its default and **record which it is** (Run 1 was Claude Sonnet 5.5 locally).
@@ -131,8 +133,8 @@ Even if the PR is perfect, practise steering: leave **one** review comment start
 
 ### 7. Merge in two stages (5 min)
 
-1. Merge the agent PR into `feature/rounding-up`.
-2. Open a PR from `feature/rounding-up` to `main`. This is the human review of **step 9**: read the Gherkin diff only and ask "is this the right behaviour?". Check `verify` runs and passes, then merge.
+1. Merge the agent PR into `feature/rounding-up`. There is no PR from the spec branch yet, so no stack exists and the normal merge button works. Check `verify` is green first.
+2. **Now** open a PR from `feature/rounding-up` to `main`. This is the human review of **step 9**: read the Gherkin diff only and ask "is this the right behaviour?". Check `verify` runs and passes, then merge.
 3. Delete both branches. Confirm `main` is green and Issue 12 closed (add `Closes #12` to the PR body if it didn't).
 
 ### 8. Score and log (5 min)
@@ -141,12 +143,13 @@ Reuse the scorecard from run 1 and add three rows: **Human clicks needed** (appr
 
 ## Check
 
-- [ ] `copilot-setup-steps.yml` merged and manually run green
-- [ ] Issue 12 was completed by the agent with **no local involvement** during the run
-- [ ] Agent PR targeted `feature/rounding-up`, and `verify` was green before you merged
-- [ ] You verified protected paths with `git diff`, not from the agent's report
-- [ ] Final PR into `main` merged through the required check, with `main` green afterwards
-- [ ] Run 2 scorecard completed with predictions made _before_ the run
+- [x] `copilot-setup-steps.yml` merged and manually run green
+- [x] Issue 12 was completed by the agent with **no local involvement** during the run
+- [x] `feature/rounding-up` was pushed with no PR open until the agent PR was merged
+- [x] Agent PR targeted `feature/rounding-up`, and `verify` was green before you merged
+- [x] You verified protected paths with `git diff`, not from the agent's report
+- [x] Final PR into `main` merged through the required check, with `main` green afterwards
+- [x] Run 2 scorecard completed with predictions made _before_ the run
 
 ## Phase 1 checkpoint
 

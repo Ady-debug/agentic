@@ -137,10 +137,12 @@ Practise Option A for real. Your future-rules list from Module 2 has "terms are 
 1. `git switch main && git pull && git switch -c feature/rounding-up`
 2. Add a **second scenario** to `features/repayment-planner.feature`: balance £1000, monthly repayment £300, term **4 months**. It should need **no new step definitions**, because you reuse the existing steps (that is the point of parameterised steps).
 3. Run `npm run test:acceptance`. It must fail for the right reason: the result says `3.33...` months (or similar), not a missing step or timeout. If it is a missing step, you reworded something.
-4. Commit and push, open a **draft PR**. Watch CI go red. Try the merge button: it should be blocked.
-5. Create an issue from the **Feature** form for this scenario, with `agent-ready`, and put the branch name in the "Scenario file(s)" field. Keep the branch, PR and issue: **Module 6 uses them.**
+4. Commit and push the branch: `git push -u origin feature/rounding-up`. **Do not open a PR for it.** In Module 6 the agent's PR will target this branch, and GitHub links a PR into this branch with a PR from it into `main` as a _stack_. A stack must be green from the bottom up, but this branch is red by design, so the agent's PR could never be merged. Open the PR into `main` only at the end of Module 6.
+5. Create an issue from the **Feature** form for this scenario, with `agent-ready`, and put the branch name in the "Scenario file(s)" field. Keep the branch and the issue: **Module 6 uses them.**
 
 (Don't implement it. Don't run the agent. That's next module.)
+
+With no PR there is no CI run, so the red result you saw locally in step 3 is your evidence that the spec fails for the right reason. To see CI refuse a red change, use Experiment 2 on a throwaway branch.
 
 ### 6. Decide and log (3 min)
 
@@ -150,7 +152,7 @@ In the learning log: your decision on where red lives, and the CI duration. Add 
 
 - [x] CI is green on `main` and on a PR, and you read the logs of one run
 - [x] `verify` is a **required** check and the ruleset has an empty bypass list
-- [x] Your rounding-up PR is **draft, red, and unmergeable** because of the failing check
+- [x] `feature/rounding-up` is pushed with **no PR open**, and the second scenario fails locally for the right reason (`3.33...` months)
 - [x] You can explain why CI builds production code, and why `.github/` is yours not the agent's
 - [x] "Where does red live?" has a written decision in your log
 
@@ -164,7 +166,7 @@ In the learning log: your decision on where red lives, and the CI duration. Add 
 ## Experiments (pick at least one)
 
 1. **Break each gate on purpose,** one at a time on a throwaway branch: lint error, type error, failing unit test, failing scenario. Which step goes red, how fast, and is the message clear enough for an agent to act on?
-2. **Try to merge red.** With your ruleset on, can you? What about with a bypass for yourself? Why does the ruleset matter more than the workflow?
+2. **Try to merge red.** On a throwaway branch (not `feature/rounding-up`; see step 5), open a PR with a deliberately failing scenario. With your ruleset on, can you? What about with a bypass for yourself? Why does the ruleset matter more than the workflow?
 3. **Time it.** Run it three times. What is the median? Which step dominates? (You'll set a budget for this in Module 10.)
 4. **Skip the check by path.** Add `paths-ignore: ["docs/**"]` to the trigger and open a docs-only PR. What happens to a _required_ check that never runs? (Look it up, then decide whether to keep it.)
 
@@ -175,4 +177,4 @@ In the learning log: your decision on where red lives, and the CI duration. Add 
 
 ## Next
 
-Module 6: hand **your rounding-up issue to the Copilot coding agent**, with its work landing on your red spec branch. You'll see what a PR from an agent looks like, unlock its CI, and confirm the whole loop (issue to green PR) works without you at the keyboard.
+Module 6: hand **your rounding-up issue to the Copilot coding agent**, with its work landing on your red spec branch (which has no PR yet). You'll see what a PR from an agent looks like, unlock its CI, and confirm the whole loop (issue to green PR) works without you at the keyboard.
