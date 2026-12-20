@@ -122,7 +122,7 @@ GitHub UI: **Settings → Rules → Rulesets → New ruleset → New branch rule
 
 - Name: `main protection`; Enforcement: **Active**.
 - Target branches: **Include default branch**.
-- Tick: **Restrict deletions**, **Block force pushes**, **Require a pull request before merging** (required approvals: `0` while you're solo; you can't approve your own PR. Module 8 adds code owner review).
+- Tick: **Restrict deletions**, **Block force pushes**, **Require a pull request before merging** (required approvals: `0` while you're solo; you can't approve your own PR. Module 7 adds code owner review).
 - Tick **Require status checks to pass** and add `verify`. A check only appears in the picker _after it has run once_, which is why step 3 comes first.
 - Leave the **bypass list empty**. If you can bypass your own rule, you'll skip it the first time it's inconvenient, and so will your team.
 
@@ -161,7 +161,7 @@ In the learning log: your decision on where red lives, and the CI duration. Add 
 - Compare how it felt reviewing Module 4 (you re-ran everything) with a red X on a PR. What can you now stop doing by hand?
 - What does CI **not** check yet? (Hint: it can't tell if the agent edited `features/`. Try to name two more gaps; they map to Modules 8, 10 and 11.)
 - Is `verify` as one job right, or should lint/type/unit/acceptance be separate jobs? Think about failure feedback speed versus setup cost.
-- **Jira mapping:** the required check is the equivalent of a Definition of Done that is _enforced_, not ticked by hand. What in your current Jira workflow is a manual tick that could become a required check? Also: how would a Jira ticket know the PR's check status? (Look at GitHub for Jira and smart commits later in Module 17.)
+- **Jira mapping:** the required check is the equivalent of a Definition of Done that is _enforced_, not ticked by hand. What in your current Jira workflow is a manual tick that could become a required check? Also: how would a Jira ticket know the PR's check status? (Look at GitHub for Jira and smart commits later in Module 18.)
 
 ## Experiments (pick at least one)
 

@@ -40,7 +40,7 @@ The `.feature` file is the only source of truth. Never edit `.features-gen/`.
 
 ### 1. Tidy up from Module 1 (5 min)
 
-- Move your `features/` folder to the **repo root** (it's currently `src/features/`). We want specs outside application code so they can be protected separately later (Module 8).
+- Move your `features/` folder to the **repo root** (it's currently `src/features/`). We want specs outside application code so they can be protected separately later (Module 7).
 - Change the `test` script to `"test": "vitest run"`. Plain `vitest` starts watch mode and never exits, which would hang any agent or CI job that calls it.
 - Fix the date typo in your Module 1 learning log entry.
 

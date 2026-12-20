@@ -17,7 +17,7 @@ One entry per module. Keep it honest: what worked, what failed, what you'd tell 
 
 ## Export candidates
 
-Reusable files to extract in Module 18. Status: _experimental_, _settled_ (used across several modules unchanged) or _dropped_.
+Reusable files to extract in Module 19. Status: _experimental_, _settled_ (used across several modules unchanged) or _dropped_.
 
 | File | App-specific parts to generalise | Status | Module |
 | ---- | -------------------------------- | ------ | ------ |

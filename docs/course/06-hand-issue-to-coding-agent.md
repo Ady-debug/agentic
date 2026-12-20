@@ -25,7 +25,7 @@ It is also the first time everything you built meets: the red scenario (Module 2
 
 **4. CI is gated for agent PRs.** GitHub does not run workflows on Copilot's pushes automatically; a human clicks **Approve and run workflows** (a deliberate safety step, since workflows can reach secrets). Read what the PR changes before you click: you are authorising code you haven't reviewed to run. Don't switch this protection off. Also note: your CI `on: pull_request` has no branch filter, so it also runs for PRs targeting your spec branch.
 
-**5. Copilot can't approve or merge its own work,** and that's good. But notice what **isn't** stopping it from editing `features/` yet: nothing. Your protection is still advisory. In this run you are again the mechanical check, via `git diff`. Module 8 fixes it.
+**5. Copilot can't approve or merge its own work,** and that's good. But notice what **isn't** stopping it from editing `features/` yet: nothing. Your protection is still advisory. In this run you are again the mechanical check, via `git diff`. Module 7 fixes it.
 
 **6. Suitability, revisited.** Your issue form says what _not_ to hand to an agent. Issue 6 (unreadable inputs) is not ready: it has no scenario and an unresolved decision. Resist assigning it. A good agent workflow includes knowing what to withhold.
 
@@ -115,7 +115,7 @@ When it finishes, **look at the PR's checks**. Workflows will be waiting: read t
 
 ### 5. Verify independently (10 min)
 
-You are the machine until Module 8. Don't read the agent's description first.
+You are the machine until Module 7. Don't read the agent's description first.
 
 ```bash
 gh pr checkout <agent PR number>
@@ -165,7 +165,7 @@ You can now demo the full loop. Write a **one-page "what surprised me"** note in
 - Did the cloud agent follow `AGENTS.md` as well as local did? What differed?
 - Where did you most feel the absence of a conversation? Which sentence in Issue 12 would you rewrite?
 - Was reviewing the _Gherkin PR_ really faster than reviewing code? What did the two-stage merge give you, and what did it cost in ceremony?
-- **Jira mapping:** assigning an issue ↔ moving a Jira ticket to "In progress" and starting an agent. Options for the team: Jira automation that creates a GitHub issue from a ticket with the `.feature` path; or assigning to Copilot from Jira directly through GitHub's integration (check what your Jira plan supports). The scenario still lives in the repo either way. Note questions to investigate for Module 17.
+- **Jira mapping:** assigning an issue ↔ moving a Jira ticket to "In progress" and starting an agent. Options for the team: Jira automation that creates a GitHub issue from a ticket with the `.feature` path; or assigning to Copilot from Jira directly through GitHub's integration (check what your Jira plan supports). The scenario still lives in the repo either way. Note questions to investigate for Module 18.
 
 ## Experiments (pick one or two)
 
@@ -181,4 +181,4 @@ You can now demo the full loop. Write a **one-page "what surprised me"** note in
 
 ## Next
 
-**Phase 2: Harden.** Module 7 turns your repeating procedures (writing scenarios, implementing one) into **skills**, and trims `AGENTS.md` back to rules. Bring your Phase 1 summary: the "still the safety net" list decides what we automate first (probably Module 8's guardrails ahead of the skills if the list is long).
+**Phase 2: Harden.** Module 7 adds enforcement (CODEOWNERS and a spec guard) so you stop being the manual safety net; skills follow in Module 8. Bring your Phase 1 summary: the "still the safety net" list decides what we automate.
