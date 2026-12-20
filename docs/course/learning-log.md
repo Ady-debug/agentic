@@ -203,3 +203,8 @@ As agents run in throwaway environments, it starts with a blank machine requirin
 When assigning to an agent through the GitHub UI, it is possible to select a **base branch**, by default the agent always branches from main. This is useful when creating scenarios on a base branch for the agent to then use. If using co-pilot/VS Code, your current branch will be the default.
 
 There is a 2 stage process - first push the branch **with no PR** and then ask the agent to make the change using the branch as this base. The agent will merge back into the feature branch, then you will raise the PR to merge into main once you are happy with the agents work.
+`
+
+## PHASE TWO
+
+### Module 7: Guardrails (20/12/26)
