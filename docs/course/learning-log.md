@@ -208,3 +208,5 @@ There is a 2 stage process - first push the branch **with no PR** and then ask t
 ## PHASE TWO
 
 ### Module 7: Guardrails (20/12/26)
+
+The CODEOWNERS file covers the areas which need to remain in human control to stop agents bypassing failing checks, or re-writing instructions previously setout.

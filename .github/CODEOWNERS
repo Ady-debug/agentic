@@ -1,0 +1,8 @@
+# Used to protect file from agent amendments, allowing human control of what is "correct" and how it is checked
+
+/features/ @Ady-debug
+/playwright.config.ts @Ady-debug
+/vitest.config.ts @Ady-debug
+/.github/ @Ady-debug
+/scripts/ @Ady-debug
+/AGENTS.md @Ady-debug
