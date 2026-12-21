@@ -43,3 +43,5 @@ Work on ONE scenario from `features/*.feature` at a time:
 - Acceptance tests are red for the wrong reason
 - A design decision is needed
 - Something unrelated is broken
+
+<!-- exp-a2 harmless protected edit -->
