@@ -6,20 +6,24 @@ BASE_REF="${1:?base branch name}"      # e.g. main or feature/rounding-up
 CODEOWNERS=".github/CODEOWNERS"
 
 # 1. Protected paths: first column of every non-comment, non-blank line.
-protected=$(awk '!/^[[:space:]]*#/ && NF { print $1 }' "$CODEOWNERS")
+lower() { tr '[:upper:]' '[:lower:]'; }  # compare case-insensitively: FEATURES/ aliases features/ on macOS/Windows checkouts
+
+protected=$(awk '!/^[[:space:]]*#/ && NF { print $1 }' "$CODEOWNERS" | lower)
 
 # 2. Files changed in this PR (three dots = only this PR's changes).
-changed=$(git diff --name-only "origin/${BASE_REF}...HEAD")
+#    --no-renames lists both sides of a rename; quotePath=false stops git quoting non-ASCII names.
+changed=$(git -c core.quotePath=false diff --name-only --no-renames "origin/${BASE_REF}...HEAD")
 
 # 3. Collect changed files that fall under a protected path.
 matches=""
 while IFS= read -r file; do
   [ -z "$file" ] && continue
+  lfile=$(printf '%s' "$file" | lower)
   while IFS= read -r path; do
     path="${path#/}"  # CODEOWNERS uses /features/, git prints features/...
     case "$path" in
-      */) if [[ "$file" == "$path"* ]]; then matches+="$file"$'\n'; break; fi ;;  # directory prefix
-      *)  if [[ "$file" == "$path" ]];  then matches+="$file"$'\n'; break; fi ;;  # exact file
+      */) if [[ "$lfile" == "$path"* ]]; then matches+="$file"$'\n'; break; fi ;;  # directory prefix
+      *)  if [[ "$lfile" == "$path" ]];  then matches+="$file"$'\n'; break; fi ;;  # exact file
     esac
   done <<< "$protected"
 done <<< "$changed"
