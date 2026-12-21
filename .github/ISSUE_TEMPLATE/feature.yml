@@ -34,7 +34,7 @@ body:
     id: contract
     attributes:
       label: Contract
-      description: The technical interface and constraints that must be respected, not covered by scenarios (What shape the code must take e.g. data shapes, error behaviour, non-functional constraints, compatibility rules, files/folders to touch/reuse and public interfaces). Write 'None – scenarios are the full spec' if not applicable.
+      description: The technical interface and constraints that must be respected, not covered by scenarios (What shape the code must take e.g. data shapes, error behaviour, non-functional constraints, compatibility rules, files/folders to touch/reuse and public interfaces). Write 'None - scenarios are the full spec' if not applicable.
     validations:
       required: true
   - type: textarea

@@ -29,8 +29,7 @@ Work on ONE scenario from `features/*.feature` at a time:
 
 ## Protected paths
 
-- `features/` (scenarios and step definitions)
-- `playwright.config.ts`, `vitest.config.ts`, `.github/`
+- Protected paths are those listed in .github/CODEOWNERS; if a change needs one, stop and ask. Don't change anything else; remember "one change at a time".
 
 ## Definition of Done
 
