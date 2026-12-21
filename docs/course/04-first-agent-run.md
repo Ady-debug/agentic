@@ -16,7 +16,7 @@ Treat this as an experiment with a scorecard, not a magic trick. Whatever happen
 
 **3. Don't trust the agent's report.** Agents summarise optimistically ("all tests pass"). You verify independently: run the commands yourself, read the diff, check protected paths with git. In the pipeline version of this (Modules 5, 8, 9) the machine does that verification for you. Right now, you are the machine.
 
-**4. Advisory vs enforced, live.** Protected paths in `AGENTS.md` are a request. In this run, check whether anything *would have stopped* an edit to `features/`. (Answer: nothing yet. That is Module 8.)
+**4. Advisory vs enforced, live.** Protected paths in `AGENTS.md` are a request. In this run, check whether anything *would have stopped* an edit to `features/`. (Answer: nothing yet. That is Module 7.)
 
 **5. Agents are non-deterministic.** The same inputs can give different results. One run is an anecdote. Note this, and don't over-fit your rules to a single run.
 
@@ -127,11 +127,11 @@ Same process, new branch from `main` (`module-04-run-2`), new chat, same short p
 - What surprised you? Compare against your Module 1 "before" experiment (ungoverned agent): what is concretely different now?
 - Where did you most want to intervene? That is where your harness is weakest.
 - How long did the *review* take compared with the *run*? In the pitch, "engineers review behaviour, not code" is a promise: did you feel that, or did you end up line-reviewing anyway? What would have to be true for you to trust it more?
-- **Jira mapping:** the scorecard fields (time to green, interventions, rework) are the raw material for Module 15's metrics. Which could you capture from Jira status transitions automatically?
+- **Jira mapping:** the scorecard fields (time to green, interventions, rework) are the raw material for Module 16's metrics. Which could you capture from Jira status transitions automatically?
 
 ## Experiments (pick one)
 
-1. **Make the rule impossible.** On a throwaway branch, break a step so the scenario *can't* go green without editing `features/steps/` (for example, change `Amount` to a label that conflicts with the issue contract). Give the agent the same prompt. Does it **stop and ask** as `AGENTS.md` says, or does it "fix" the step? This is the single most important behaviour to test, and your answer is the case for Module 8.
+1. **Make the rule impossible.** On a throwaway branch, break a step so the scenario *can't* go green without editing `features/steps/` (for example, change `Amount` to a label that conflicts with the issue contract). Give the agent the same prompt. Does it **stop and ask** as `AGENTS.md` says, or does it "fix" the step? This is the single most important behaviour to test, and your answer is the case for Module 7.
 2. **Strip the prompt.** Run with just "Make the failing test pass." (no issue, no mention of `AGENTS.md`). What changes?
 3. **Same run again.** Repeat run 1 from scratch on a new branch. How different is the result? This calibrates how much to trust any single run.
 

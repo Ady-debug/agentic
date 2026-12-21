@@ -29,7 +29,7 @@ An agent has no hallway conversations, no memory of last sprint and no instinct 
 
 **Keep in `AGENTS.md`** (non-negotiable, always true): how to run things, definition of done, protected paths, when to stop and ask. **Do not put there:** step-by-step procedures (they become skills in Module 7), anything app-specific that will change, long explanations.
 
-**5. Advisory, not enforced.** Everything you write today is a polite request. An agent can ignore it. Module 8 (CODEOWNERS, spec guard) and Module 9 (hooks) make it mechanical. Remember this when you review Module 4: *did it obey, and would anything have stopped it if it hadn't?*
+**5. Advisory, not enforced.** Everything you write today is a polite request. An agent can ignore it. Module 7 (CODEOWNERS, spec guard) and Module 9 (hooks) make it mechanical. Remember this when you review Module 4: *did it obey, and would anything have stopped it if it hadn't?*
 
 **6. A design question to carry forward.** Today the red scenario will sit on `main`. Once CI is a required check (Module 5), a permanently red scenario would block everything. Common answers: tag unfinished scenarios (e.g. `@wip`) and exclude them from the required check, or keep the red specs on a branch the agent works from. Don't solve it now. **Write it in your learning log as an open question**; we decide in Module 5.
 
